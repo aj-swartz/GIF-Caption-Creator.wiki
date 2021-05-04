@@ -1,86 +1,107 @@
 # `Config.JSON` Documentation 📝
-The following page displays the documentation of `Config.json` the file's parameters.
+This page displays the documentation of `Config.json` the file's parameters.
 
-### Emoji indicators
+### Emoji Indicators
 ⚠️ - Possibly unexpected events.
 
-ℹ️ - Tips about how to use the program.
+ℹ️ - Additional tips about program usage.
 
 ---
 
 ## Text
-
-`Content` - User's caption text. Supports emojis in **English language** that **have to be** Unicode (`🐍`) **or** between semicolons. (`:snake:`)
-- If Your text will contain `"` or `\` You will have to configure Your text like in these examples:
+`Content` - User's caption text. Supports emojis in **English language** that **have to be** Unicode (`🐍`) **or** between colons. (`:snake:`)
+- If the users text will contain a quotation mark (`"`) or escape character (`\`) the text have to be configured as in the following examples:
   - `Yea, I've played "Helltaker"` → `Yea, I've played \"Helltaker\"`
-  - `_\| VIP |/_` → `_\\| VIP |/_`
-- ℹ️ Text supports newline character as `{newline}`.
+  - `This is "Example Text"` → `This is ''Example Text''`
+  - `_\| VIP |/_` → `_{bs}| VIP |/_`
 
-`Additional_Wrap` - **Decreases** text wrap width value. **Default is 3**.
-  - ℹ️ If the value is `false` then it's `0`.
- 
- `Kerning` - Pixels space between characters. **Default is -1**.
+`Additional Wrap` - **Decreases** text wrap width value. **Default is `3`**.
+
+`Kerning` - Pixels space between all characters including emojis. **Default is `-1`**.
+
+`Replacements` - Manual string replacements. **Following examples are default**:
+  - `''` → `""` (`"''": "\"\""`)
+  - `{bs}` → `\` (`"{bs}": "\\"`)
 
 ## Emoji
-
-`API Type` - API type used to create emoji images used in `Content` **Default is `1`**.
-  - ℹ️ If `1` selects `emojicdn`.
+`API Type` - Used to create emoji images used in `Content` **Default is `1`**.
+  - ℹ️ If `1` selects `EmojiCDN`.
     - ℹ️ [**Roughly** supported emoji input list](https://www.webfx.com/tools/emoji-cheat-sheet/)
     - ℹ️ [Supported style list](https://github.com/benborgers/emojicdn#emoji-style)
-    - ⚠️ The program will throw `PIL.UnidentifiedImageError` Exception if it will get unsupported emoji **on the current style**!
-  - ℹ️ If `2` selects `auepa`.
+    - ⚠️ `PIL.UnidentifiedImageError` exception will be thrown in the case of unsupported emoji. (**current style**)
+  - ℹ️ If `2` selects `Auepa`.
     - [`auepa` image styles documentation](https://github.com/kubinka0505/auepa/wiki/Image-Styles)
 	- ⚠️ **Very slow. The more emojis certain style has, the slower web scraping for them will be.**
-  - ⚠️ **Use with caution!** Different styles can result in larger emojis!
 
-`Style_if_1` - Selects emoji style.
+`Style if 1` - Selects emoji style.
   - ⚠️ **Works only if `API Type` is `1`!**
+  - ⚠️ **Accepts integers only!**
 
-`Vendor_if_2` - Selects emojis vendor.
+`Vendor if 2` - Selects emojis vendor.
   - ⚠️ **Works only if `API Type` is `2`!**
 
-`Version_if_2` - Selects emojis version.
+`Version if 2` - Selects emojis version.
   - ⚠️ **Works only if `API Type` is `2`!**
 
 ## Image
 `URL / Path` - **Direct** media URL / Path. [It can be any Image/Video format that FFmpeg supports](https://en.wikipedia.org/wiki/FFmpeg#Supported_formats).
-  - ⚠️ If You want to non-URL image **and if You are on Windows, You need to add replace backslashes with normal slashes!**
+  - ⚠️ **If the users operating system is Windows, backslashes have to be replaced with slashes!**
   - ℹ️ **This process can be interrupted by raising `KeyboardInterrupt`. (<kbd>CTRL</kbd> + <kbd>C</kbd>)**
 
 ## Font
 `Type` - Defines font style used as a caption text. **Default is `2`**.
   - `0` - Random.
-  - `1` - `Roboto Condensed Black` - Android font.
+  - `1` - `Roboto Condensed Black` - Android font. (used in the app to 2021)
   - `2` - `Futura Extra Black Condensed Regular` - iOS font.
+  - ℹ️ **[Custom Fonts Instruction](https://github.com/kubinka0505/wiki/Custom-Fonts)**
 
 ## Settings
-
-`Delay` - Single frame display time. (in milliseconds) **Default is `5`**.
+`Delay` - Single frame display time. (<img src=https://latex.codecogs.com/svg.latex?%5Cinline%20%5Clarge%20%5Cfrac%7Bn%7D%7B100ms%7D>) **Default is `5`**.
   - If `0` - It should not change its original value.
-  - If `1` - Delay (in code) is `2`, but removes every 2nd frame, so it tries to *appear* as the Delay was smaller.
-    - ⚠️ **Inputted `Delay` is increased by `1` in code sometimes**.
+  - If `1` - Delay (in code) is `2`, but removes every 2nd frame, so it tries to appear as the Delay was smaller.
+    - ⚠️ **Inputted `Delay` is increased by `1` in code sometimes.**
+
+`Percentage Elements Size` - Fully configurable caption design maintaining elements size manipulation.
 
 ---
 
 ### Optimize
-**GIF** file size reduction. (`gifsicle` encoder)
-  - `Enable` - **Default is `true`**.
+- `Enabled` - **Default is `true`**.
+
+#### `PNGQuant` - static lossless images "compressor"
+  - `Colors` - Target amount of colors in the final image. **Default is `256`**.
+  - ⚠️ **Number has to be to the power of `2` and cannot exceed `256`!**
+  - `Speed` - **Default is `1`**.
+  - ⚠️ **The smaller the number the smaller file size! (extends the processing time)**
+
+#### `Gifsicle` - dynamic images manipulation tool
   - `Lossy` - LZW lossy compression value. **Default is `200`**.
-  - ⚠️ In **rare** cases GIFs can result in **larger file size, despite** that they are being *optimized*.
+  - ⚠️ In some cases GIFs can result in **larger file size**.
 
 ---
 
-`Dark_Mode` - Changes the colors of the Font to `#A0A0A0` and Caption Field to `#141414`.
-  - `Enable` - **Default is `false`**.
-  - `After_Hour` - Activates after set hour in **24-hour time format**. **Default is `22`**.
+`Dark Mode` - Changes the colors of the Font to `#A0A0A0` and Caption Field to `#141414`.
+  - `Enabled` - **Default is `false`**.
+  - `After Hour` - Activates after set hour in **24-hour time format**. **Default is `22`**.
 
-`Colored_Prints` - **Default is `false`**.
-  - ℹ️ Conditional statement for checking system is not executed since there is possibility to work on other systems.
+---
 
-`FFmpeg_Location` - The FFmpeg static executable binary file location. Made in the case when You have it somewhere else on Your computer.
-  - ⚠️ **If You are on Windows, You need to add replace backslashes with slashes!**
-  - ℹ️ **Default is `null`** - program assumes that file it's located in the folder where `__init__.pyw` is.
+### Packages
 
-`Time_Logs` - Displays information about image creation time. **Default is `false`**.
+#### Location
+  - `FFmpeg` - **Default is `null`.**
 
-`Sound` - Prints a ring character `` on exceptions and other important messages. **Default is `true`**.
+  - `Gifsicle` - **Default is `null`.**
+
+  - `PNGQuant` - **Default is `null`.**
+- `Logs` - **Default is `false`.**
+- ℹ️ **Enabling this option will turn ALL the packages to verbose (debug) mode!**
+
+---
+
+`Colored Prints` - **Default is `false`**.
+  - ℹ️ Conditional statement for system check is not executed, since there is possibility to different platforms support.
+
+`Time Logs` - Displays information about image creation time. **Default is `true`**.
+
+`Sound` - Prints a ring character - `BEL` (<kbd>CTRL</kbd> + <kbd>G</kbd>) on exceptions and other important messages. **Default is `true`**.
