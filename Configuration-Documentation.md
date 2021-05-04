@@ -53,7 +53,7 @@ This page displays the documentation of `Config.json` the file's parameters.
   - `0` - Random.
   - `1` - `Roboto Condensed Black` - Android font. (used in the app to 2021)
   - `2` - `Futura Extra Black Condensed Regular` - iOS font.
-  - ℹ️ **[Custom Fonts Instruction](https://github.com/kubinka0505/wiki/Custom-Fonts)**
+  - ℹ️ **[Custom Fonts Instruction](https://github.com/kubinka0505/iFunny-Captions/wiki/Custom-Fonts)**
 
 ## Settings
 `Delay` - Single frame display time. (<img src=https://latex.codecogs.com/svg.latex?%5Cinline%20%5Clarge%20%5Cfrac%7Bn%7D%7B100ms%7D>) **Default is `5`**.
