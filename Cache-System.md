@@ -1,6 +1,6 @@
 # Cache System 🗃️
 
-Cache system is a brand-new feature introduced in version `2.9`.
+Cache system is a feature introduced in version `2.9`.
 - ⚠️ It **cannot** be disabled.
 - ℹ️ The only way to bypass it to use Google Colab notebook.
 
@@ -13,10 +13,9 @@ It involves moving non-static image frames to the operating system's temporary f
 Frames are saved to following folders:
 
 On `Windows`:
-- `%Temp%\iFunny_Cache\Captions\Frames\x`
+- `%Temp%\iFunny\Cache\Captions\Frames\x`
 
 On `Linux` & `MacOS`:
 - `/tmp/iFunny_Cache/Captions/Frames/x`
 
 ℹ️ `x` stands for Image URL without some characters that Windows forbids to create a folder with.
-- ⚠️ This applies to all operating systems due to laziness.
