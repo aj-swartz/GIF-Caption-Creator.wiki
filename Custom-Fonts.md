@@ -6,7 +6,7 @@ To use custom font You have to:
 - `TTF` - `TrueType` Font.
 - `OTF` - `OpenType` Font. **(Reccomended - better glyphs rendering)**
 2. Move it to `Fonts` folder.
-3. Modify the `"Type"` value in the `"Font"` key in the `Config.json` file - **the integer value have to be index of the font file in the folder!**
+3. Modify the `"Type"` value in the `"Font"` key in the `Config.json` - **the integer value have to be index of the font file in the folder!**
 
 The following file presents file indexes after pasting the `Futura LT Pro Light.otf` font file in the `Fonts` folder.
 
