@@ -2,9 +2,7 @@ Since version **3.0**, the custom fonts support was introduced **officially**. T
 
 To use custom font You have to:
 
-1. Download desired font in the following format:
-- `TTF` - `TrueType` Font.
-- `OTF` - `OpenType` Font. **(Reccomended - better glyphs rendering)**
+1. Download desired font in the `OTF` format.
 2. Move it to `Fonts` folder.
 3. Modify the `"Type"` value in the `"Font"` key in the `Config.json` - **the integer value have to be index of the font file in the folder!**
 
