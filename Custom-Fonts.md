@@ -1,11 +1,13 @@
-Since version **3.0**, the custom fonts support was introduced **officially**. The unofficial support of it was supported since unknown version.
+Since version **3.0**, the custom fonts support was introduced.
 
-To use custom font You have to:
+To use custom font, You have to:
 
-1. Download desired font in the `OTF` format.
+1. Download the desired font in the `OTF` format (better glyphs rendering):
 2. Move it to `Fonts` folder.
-3. Modify the `"Type"` value in the `"Font"` key in the `Config.json` - **the integer value have to be index of the font file in the folder!**
+3. Modify the `"Type"` value in the `"Font"` key in the `Config.json` - **the integer value have to be the  index of the font file in the folder!**
 
-The following file presents file indexes after pasting the `Futura LT Pro Light.otf` font file in the `Fonts` folder.
+The following image file presents file indexes after pasting the `Futura LT Pro Light.otf` font file in the `Fonts` folder.
 
-<img src="https://raw.githubusercontent.com/kubinka0505/iFunny-Captions/master/Documents/Pictures/Main/Fonts.png">
+---
+
+<img src="https://raw.githubusercontent.com/kubinka0505/iFunny-Captions/master/Documents/Pictures/Main/Wiki/Fonts.png" width=500>
