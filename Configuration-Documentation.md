@@ -45,13 +45,15 @@ This page displays the documentation of `Config.json` the file's parameters.
 
 ## Image
 `URL_or_Path` - **Direct** media URL / Path. [It can be any Image/Video format that FFmpeg supports](https://en.wikipedia.org/wiki/FFmpeg#Supported_formats).
+  - If `clipboard`, fetches the clipboard of the user. **Program will not validate this!**
+  - If empty, asks user for the file selection.
   - ⚠️ **If the user's operating system is Windows, backslashes have to be replaced with slashes!**
   - ℹ️ **This process can be interrupted by raising `KeyboardInterrupt`. (<kbd>CTRL</kbd> + <kbd>C</kbd>)**
 
 ## Font
 `Type` - Defines font style used as a caption text. **Default is `2`**.
   - `0` - Random.
-  - `1` - `Roboto Condensed Black` - Android font. (used in the app to 2020/2021)
+  - `1` - `Roboto Condensed Black` - Android font. (used in the app to 2021)
   - `2` - `Futura Extra Black Condensed Regular` - iOS font.
   - ℹ️ **[Custom Fonts Instruction](https://github.com/kubinka0505/iFunny-Captions/wiki/Custom-Fonts)**
 
