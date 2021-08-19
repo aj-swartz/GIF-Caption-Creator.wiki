@@ -1,7 +1,8 @@
 The following document represents the known issues about the program.
 
 ---
-1. Monochrome Pictures
+
+## 1. Monochrome Pictures
 
 <img src="https://raw.githubusercontent.com/kubinka0505/iFunny-Captions/master/Documents/Pictures/Main/Wiki/Monochrome.png" width=375>
 
@@ -9,7 +10,7 @@ The following document represents the known issues about the program.
 
 ---
 
-2. Undetectable Packages
+## 2. Undetectable Packages
 
 The program will never re-iterate a given directory for finding the target file.
 
@@ -17,7 +18,7 @@ The program will never re-iterate a given directory for finding the target file.
 
 ---
 
-3. Program can't be run on Linux
+## 3. Program can't be run on Linux
 
 The program was never meant to be launched on non-Windows operating systems.
 
