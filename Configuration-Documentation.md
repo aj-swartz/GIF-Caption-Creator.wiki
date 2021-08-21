@@ -1,9 +1,7 @@
-# `Config.JSON` Documentation 📝
-This page displays the documentation of `Config.json` the file's parameters.
+This page displays the documentation of the `Config.json`'s parameters for the latest version of the program.
 
 ### Emoji Indicators
 ⚠️ - Possibly unexpected events.
-
 ℹ️ - Additional tips about program usage.
 
 ---
@@ -14,6 +12,7 @@ This page displays the documentation of `Config.json` the file's parameters.
   - `Yea, I've played "Helltaker"` → `Yea, I've played \"Helltaker\"`
   - `This is "Example Text"` → `This is ''Example Text''`
   - `_\| VIP |/_` → `_{bs}| VIP |/_`
+- ℹ️ If empty, user will have to enter text manually through the command line window. **In this case, above rule don't need to be obeyed.**
 
 `Additional_Wrap` - **Decreases** text wrap width value. **Default is `3`**.
 
@@ -27,7 +26,7 @@ This page displays the documentation of `Config.json` the file's parameters.
 `API_Type` - Used to create emoji images used in `Content` **Default is `1`**.
   - ℹ️ If `1` selects `EmojiCDN`.
     - ℹ️ [**Roughly** supported emoji input list](https://www.webfx.com/tools/emoji-cheat-sheet/)
-    - ℹ️ [Supported style list](https://github.com/benborgers/emojicdn#emoji-style)
+    - ℹ️ [Supported styles list](https://github.com/benborgers/emojicdn#emoji-style)
     - ⚠️ `PIL.UnidentifiedImageError` exception will be thrown in the case of unsupported emoji. (**current style**)
   - ℹ️ If `2` selects `Auepa`.
     - [`auepa` image styles documentation](https://github.com/kubinka0505/auepa/wiki/Image-Styles)
@@ -47,6 +46,7 @@ This page displays the documentation of `Config.json` the file's parameters.
 `URL_or_Path` - **Direct** media URL / Path. [It can be any Image/Video format that FFmpeg supports](https://en.wikipedia.org/wiki/FFmpeg#Supported_formats).
   - If `clipboard`, fetches the clipboard of the user. **Program will not validate this!**
   - If empty, asks user for the file selection.
+    - If file selection is aborted, the user will have to enter URL or absolute path to image manually through the command line window.
   - ⚠️ **If the user's operating system is Windows, backslashes have to be replaced with slashes!**
   - ℹ️ **This process can be interrupted by raising `KeyboardInterrupt`. (<kbd>CTRL</kbd> + <kbd>C</kbd>)**
 
@@ -97,12 +97,14 @@ This page displays the documentation of `Config.json` the file's parameters.
 
   - `PNGQuant` - **Default is `null`.**
 - `Logs` - **Default is `false`.**
-- ℹ️ **Enabling this option will turn ALL the packages to verbose mode!**
+  - ℹ️ **Enabling this option will turn ALL the packages to verbose mode!**
 
 ---
 
 `Colored_Prints` - **Default is `false`**.
   - ℹ️ Conditional statement for system check is not executed, since there is possibility to different platforms support.
+
+`Open_Folder` - Self explanatory. Does it after making the caption. **Default is `true`**.
 
 `Time_Logs` - Displays information about image creation time. **Default is `true`**.
 
