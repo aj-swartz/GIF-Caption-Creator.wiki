@@ -102,7 +102,6 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 ---
 
 `Colored_Prints` - **Default is `false`**.
-  - ℹ️ Conditional statement for system check is not executed, since there is possibility to different platforms support.
 
 `Open_Folder` - Self explanatory. Does it after making the caption. **Default is `true`**.
 
