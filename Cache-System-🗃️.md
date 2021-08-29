@@ -1,6 +1,6 @@
 Cache system is a feature introduced in version `2.9`.
 - ⚠️ It **cannot** be disabled.
-- ℹ️ The only way to bypass it, is to use the Google Colab notebook.
+- ℹ️ The only way to bypass it, is to use Google Colab notebook.
 
 It involves moving non-static image frames to the operating system's temporary files directory, and then copying them to the base program's folder. The main reason for making this is to not waste time while making the captions with the same non-static image.
 - ℹ️ Program copies the raw, non-modified frames of the image to its temporary folder.
