@@ -2,6 +2,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 
 ### Emoji Indicators
 ⚠️ - Possibly unexpected events.
+
 ℹ️ - Additional tips about program usage.
 
 ---
@@ -12,7 +13,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
   - `Yea, I've played "Helltaker"` → `Yea, I've played \"Helltaker\"`
   - `This is "Example Text"` → `This is ''Example Text''`
   - `_\| VIP |/_` → `_{bs}| VIP |/_`
-- ℹ️ If empty, user will have to enter text manually through the command line window. **In this case, above rule don't need to be obeyed.**
+- ℹ️ If empty, user will have to enter text manually through the command line window. **In this case, the above rule don't need to be obeyed.**
 
 `Additional_Wrap` - **Decreases** text wrap width value. **Default is `3`**.
 
@@ -46,9 +47,12 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 `URL_or_Path` - **Direct** media URL / Path. [It can be any Image/Video format that FFmpeg supports](https://en.wikipedia.org/wiki/FFmpeg#Supported_formats).
   - If `clipboard`, fetches the clipboard of the user. **Program will not validate this!**
   - If empty, asks user for the file selection.
-    - If file selection is aborted, the user will have to enter URL or absolute path to image manually through the command line window.
+    - If file selection is aborted, the user will have to enter URL or absolute path to the image manually through the command line window.
   - ⚠️ **If the user's operating system is Windows, backslashes have to be replaced with slashes!**
   - ℹ️ **This process can be interrupted by raising `KeyboardInterrupt`. (<kbd>CTRL</kbd> + <kbd>C</kbd>)**
+
+`Scale_Back` - Scales image to its original first frame width and height after processing.
+  - ⚠️ **Degrades image quality if image width is higher than __450 pixels__!**
 
 ## Font
 `Type` - Defines font style used as a caption text. **Default is `2`**.
@@ -70,13 +74,13 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 ### Optimize
 - `Enabled` - **Default is `true`**.
 
-#### `PNGQuant` - static lossless images "compressor"
+#### `PNGQuant` - static images compressor
   - `Colors` - Target amount of colors in the final image. **Default is `256`**.
   - ⚠️ **Number has to be to the power of `2` and cannot exceed `256`!**
   - `Speed` - **Default is `1`**.
   - ⚠️ **The smaller the number, the smaller file size! (extends the processing time)**
 
-#### `Gifsicle` - dynamic images manipulation tool
+#### `Gifsicle` - dynamics images manipulation tool
   - `Lossy` - Lossy compression value. **Default is `200`**.
   - ⚠️ In some cases, GIFs can result in **larger file size**.
 
@@ -101,7 +105,9 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 
 ---
 
-`Colored_Prints` - **Default is `false`**.
+### Colored_Prints
+  - `Enabled` - **Default is `true`**.
+  - `Colors` - HEX representations of outputted colors in prints.
 
 `Open_Folder` - Self explanatory. Does it after making the caption. **Default is `true`**.
 
