@@ -14,5 +14,4 @@ On `Windows`:
 
 On `Linux` & `MacOS`:
 - `/tmp/iFunny/Cache/Captions/Frames/x`
-
 ℹ️ `x` stands for Image URL without characters that Windows forbids to create a folder with.
