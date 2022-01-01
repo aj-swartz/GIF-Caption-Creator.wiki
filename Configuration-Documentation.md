@@ -67,7 +67,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 # Media
 ## Image
 `URL_or_Path` | *`-i`*
-<br>&emsp;&emsp;**Direct** media URL / Path. [It can be any Image/Video format that FFmpeg supports](http://en.wikipedia.org/wiki/FFmpeg#Supported_formats).
+<br>&emsp;&emsp;**Direct** media URL / Path. [It can be any Image/Video format that FFmpeg supports](http://wikipedia.org/wiki/FFmpeg#Supported_formats).
   - If `clipboard`, fetches the clipboard of the user.
   - If empty, asks user for the file selection.
     - In case of abortion, the user will be asked to enter the URL or absolute path to the image manually through the command line window.
@@ -99,7 +99,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 
 ### Audio
 `URL_or_Path` | *`-a`*
-<br>&emsp;&emsp;**Direct** audio URL / Path. [It can be any audio format that FFmpeg supports](http://en.wikipedia.org/wiki/FFmpeg#Supported_formats)
+<br>&emsp;&emsp;**Direct** audio URL / Path. [It can be any audio format that FFmpeg supports](http://wikipedia.org/wiki/FFmpeg#Supported_formats)
 <br>&emsp;&emsp;- ⚠️ **This is not captioning a video - it adds given audio to the image and outputs it as `MP4` video!**
 
 <br>
@@ -112,7 +112,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
   | `2` | Stereo |
   | `3` | Left → Mono |
   | `4` | Right → Mono |
-  | `5` | [Side](http://en.wikipedia.org/wiki/Joint_encoding#M/S_stereo_coding) → Mono |
+  | `5` | [Side](http://wikipedia.org/wiki/Joint_encoding#M/S_stereo_coding) → Mono |
 
 <br>
 
@@ -217,8 +217,8 @@ Changes the colors of the Font to `#A0A0A0` and Caption Field to `#141414`. (def
 ---
 
 `Add_Metadata` | *`-m`*
-<br>&esmp;&esmp;Self-explanatory. Every file path is censored from user profile name. **Default is `true`**.
-<br>&esmp;Consists of:
+<br>&emsp;&emsp;Self-explanatory. Every file path is censored from user profile name. **Default is `true`**.
+<br>&emsp;Consists of:
 - `Text`
 - `Image`
 - `Audio` - added if possible
@@ -226,7 +226,7 @@ Changes the colors of the Font to `#A0A0A0` and Caption Field to `#141414`. (def
 <br>
 
 `Open_Folder` | *`-p`*
-<br>&emsp;&emsp;Displays messagebox with information about made file. **Default is `false`**.
+<br>&emsp;&emsp;Displays a messagebox with information about made file. **Default is `false`**.
 
 <br>
 
