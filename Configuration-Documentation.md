@@ -6,8 +6,8 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 ---
 
 # Text
-`Content`
-<br>&emsp;&emsp;User's caption text. Supports emojis in <a href=http://github.com/carpedm20/emoji/blob/master/emoji/unicode_codes/en.py#L10 target=_blank>**English language**</a> that **have to be** in the Unicode format (`🐍`) **or** between colons. (`:snake:`)<br>
+`Content` | *`-t`*
+<br>&emsp;&emsp;User's caption text. Supports emojis in [**English language**](http://github.com/carpedm20/emoji/blob/master/emoji/unicode_codes/en.py#L10) that **have to be** in the Unicode format (`🐍`) **or** between colons. (`:snake:`)<br>
 
 - ℹ️ If empty, user will have to enter text manually through the command line window.
 - If the user's text will contain a quotation mark (`"`) or escape character (`\`) the text have to be configured as in the following examples:
@@ -20,12 +20,12 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 
 <br>
 
-`Additional_Wrap`
-<br>&emsp;&emsp;**Decreases** text wrap width value. **Default is `3`**.
+`Additional_Wrap` | *`-w`*
+<br>&emsp;&emsp;**Decreases** text wrap width value. **Default is `-8`**.
 
 <br>
 
-`Kerning`
+`Kerning` | *`-k`*
 <br>&emsp;&emsp;Pixels space between all characters, including emojis. **Default is `-1`**.
 
 <br>
@@ -37,11 +37,11 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 `API_Type`
 <br>&emsp;&emsp;Used to create emoji images used in `Content`. **Default is `1`**.
   - ℹ️ If `1` selects `EmojiCDN`.
-    - ℹ️ <a href=http://www.webfx.com/tools/emoji-cheat-sheet target=_blank>**Roughly** supported emoji input list</a>
-    - ℹ️ <a href=http://github.com/benborgers/emojicdn#emoji-style target=_blank>Supported styles list</a>
+    - ℹ️ [**Roughly**](http://www.webfx.com/tools/emoji-cheat-sheet) supported emoji input list</a>
+    - ℹ️ [Supported styles list](http://github.com/benborgers/emojicdn#emoji-style)
     - ⚠️ `PIL.UnidentifiedImageError` exception will be thrown in the case of unsupported emoji on the current style.
   - ℹ️ If `2` selects `auepa`.
-    - <a href=http://github.com/kubinka0505/auepa/wiki/Image-Styles target=_blank>`auepa` image styles documentation</a>
+    - [`auepa`](http://github.com/kubinka0505/auepa/wiki/Image-Styles) image styles documentation</a>
 	- ⚠️ **The more emojis a certain style has, the slower web scraping for them will be.**
 
 <br>
@@ -66,8 +66,8 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 
 # Media
 ## Image
-`URL_or_Path`
-<br>&emsp;&emsp;**Direct** media URL / Path. <a href=http://en.wikipedia.org/wiki/FFmpeg#Supported_formats target=_blank>It can be any Image/Video format that FFmpeg supports</a>.
+`URL_or_Path` | *`-i`*
+<br>&emsp;&emsp;**Direct** media URL / Path. [It can be any Image/Video format that FFmpeg supports](http://en.wikipedia.org/wiki/FFmpeg#Supported_formats).
   - If `clipboard`, fetches the clipboard of the user.
   - If empty, asks user for the file selection.
     - In case of abortion, the user will be asked to enter the URL or absolute path to the image manually through the command line window.
@@ -75,13 +75,13 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 
 <br>
 
-`Scale_Back`
-<br>&emsp;&emsp;Scales image to its original first frame width and height after processing. **Default is `false`**.
-<br>&emsp;&emsp;- ⚠️ **Degrades image quality if image width is higher than __450 pixels__!**
+`Scale_Back` | *`-sb`*
+<br>&emsp;&emsp;Scales image to its original first frame width and height after processing. **Default is `true`**.
+<br>&emsp;&emsp;- ⚠️ Improves font quality **(static images only)**
 
 <br>
 
-`Watermark`
+`Watermark` | *`-w`*
 <br>&emsp;&emsp;Adds an old iFunny watermark in the bottom right corner of the caption field. **Default is `false`**.
 
 ---
@@ -89,22 +89,22 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 ## Video
 
 ### Duration
-`Start`
-<br>&emsp;&emsp;Video start value in <a href=http://trac.ffmpeg.org/wiki/Seeking#Timeunitsyntax target=_blank>suitable FFmpeg format</a>.
+`Start` | *`-ss`*, *`-ls`*
+<br>&emsp;&emsp;Video start value in [suitable FFmpeg format](http://trac.ffmpeg.org/wiki/Seeking#Timeunitsyntax).
 
 <br>
 
-`End`
+`End` | *`-to`*, *`-le`*
 <br>&emsp;&emsp;Encodes video for given amount of **seconds**.
 
 ### Audio
-`URL_or_Path`
-<br>&emsp;&emsp;**Direct** audio URL / Path. <a href=http://en.wikipedia.org/wiki/FFmpeg#Supported_formats target=_blank>It can be any audio format that FFmpeg supports</a>
+`URL_or_Path` | *`-a`*
+<br>&emsp;&emsp;**Direct** audio URL / Path. [It can be any audio format that FFmpeg supports](http://en.wikipedia.org/wiki/FFmpeg#Supported_formats)
 <br>&emsp;&emsp;- ⚠️ **This is not captioning a video - it adds given audio to the image and outputs it as `MP4` video!**
 
 <br>
 
-`Channels`
+`Channels` | *`-ac`*
 <br>&emsp;&emsp;Amount of channels in audio file. **Default is `2`**.
   | Value | Output |
   |:-:|:-:|
@@ -112,20 +112,21 @@ This page displays the documentation of the `Config.json`'s parameters for the l
   | `2` | Stereo |
   | `3` | Left → Mono |
   | `4` | Right → Mono |
+  | `5` | [Side](http://en.wikipedia.org/wiki/Joint_encoding#M/S_stereo_coding) → Mono |
 
 <br>
 
-`Bitrate`
+`Bitrate` | *`-ab`*
 <br>&emsp;&emsp;Bitrate of the video's audio. (kb/s)
 <br>&emsp;&emsp;- ℹ️ **Ignored when higher than original input.**
 
 <br>
 
-`Keep_Image`
+`Keep_Image` | *`-ki`*
 <br>&emsp;&emsp;Default is `false`.
 
 # Font
-`Type`
+`Type` | *`-f`*
 <br>&emsp;&emsp;Defines font style used as a caption text. **Default is `2`**.
 <br>&emsp;&emsp;- ℹ️ [Custom Fonts Instruction](http://github.com/kubinka0505/iFunny-Captions/wiki/Custom-Fonts)
 
@@ -136,15 +137,19 @@ This page displays the documentation of the `Config.json`'s parameters for the l
   | `2` | `Futura Condensed Extra Bold`<br>iOS font |
 
 # Settings
-`Delay`
+`Delay` | *`-d`*
 <br>&emsp;&emsp;Single frame display time. (![](http://latex.codecogs.com/svg.latex?%5Cinline%20%5Clarge%20%7B%5Ccolor%7BGray%7D%5Cfrac%7Bn%7D%7B100%7D%7D)) **Default is `5`**.
   - If `1` - Delay (in code) is `2`, but removes every 2nd frame, so it tries to appear as the Delay was smaller.
     - ⚠️ **Inputted `Delay` is increased by `1` in code sometimes.**
 
+`Loop_Count` *`-l`*
+<br>&emsp;&emsp;Dynamic image loop count. **Default is `0`**.
+<br>&emsp;&emsp;- ℹ️ Numbers below `1` means **infinite**.
+
 ---
 
 ## Caption Design
-`Percentage_Elements_Size`
+`Percentage_Elements_Size` | *`-pes`*
 <br>&emsp;&emsp;Fully configurable caption design, maintaining elements size manipulation.
 
 <br>
@@ -155,7 +160,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 ---
 
 ## Optimize
-`Enabled`
+`Enabled` | *`-no`*
 <br>&emsp;&emsp;**Default is `true`**.
 
 <br>
@@ -185,7 +190,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 ## Dark Mode
 Changes the colors of the Font to `#A0A0A0` and Caption Field to `#141414`. (default)
 <br><br>
-`Enabled`
+`Enabled` | *`-dm`*
 <br>&emsp;&emsp;**Default is `false`**.
 
 `After_Hour`
@@ -194,7 +199,7 @@ Changes the colors of the Font to `#A0A0A0` and Caption Field to `#141414`. (def
 ---
 
 ## Packages
-`Logs`
+`Logs` | *`-v 1`*
 <br>&emsp;&emsp;**Default is `false`.**
 <br>&emsp;&emsp;- ℹ️ **Enabling this option will turn ALL the packages to verbose mode!**
 
@@ -211,8 +216,17 @@ Changes the colors of the Font to `#A0A0A0` and Caption Field to `#141414`. (def
 
 ---
 
-`Open_Folder`
-<br>&emsp;&emsp;Self-explanatory. Does it after making the caption. **Default is `true`**.
+`Add_Metadata` | *`-m`*
+<br>&esmp;&esmp;Self-explanatory. Every file path is censored from user profile name. **Default is `true`**.
+<br>&esmp;Consists of:
+- `Text`
+- `Image`
+- `Audio` - added if possible
+
+<br>
+
+`Open_Folder` | *`-p`*
+<br>&emsp;&emsp;Displays messagebox with information about made file. **Default is `false`**.
 
 <br>
 
