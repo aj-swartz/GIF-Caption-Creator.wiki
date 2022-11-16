@@ -133,8 +133,9 @@ This page displays the documentation of the `Config.json`'s parameters for the l
   | Value | Output |
   |:-:|:-:|
   | `0` | Random |
-  | `1` | `Roboto Condensed Black`<br>Android font. (used in the app to 2021) |
-  | `2` | `Futura Condensed Extra Bold`<br>iOS font |
+  | `1` | `Futura Condensed Extra Bold`<br>Nearly identical to iOS font with 28 additional languages |
+  | `2` | `Futura Extra Black Condensed`<br>Original iOS font |
+  | `3` | `Roboto Condensed Black`<br>Android font. (2021) |
 
 # Settings
 `Delay` | *`-d`*
