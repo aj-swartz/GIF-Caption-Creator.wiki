@@ -105,7 +105,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 <br>
 
 `Channels` | *`-ac`*
-<br>&emsp;&emsp;Amount of channels in audio file. **Default is `1`**.
+<br>&emsp;&emsp;Amount of channels in audio file. **Default is `2`**.
   | Value | Output |
   |:-:|:-:|
   | `1` | Mono |
@@ -127,7 +127,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 
 # Font
 `Type` | *`-f`*
-<br>&emsp;&emsp;Defines font style used as a caption text. **Default is `2`**.
+<br>&emsp;&emsp;Defines font style used as a caption text. **Default is `1`**.
 <br>&emsp;&emsp;- ℹ️ [Custom Fonts Instruction](http://github.com/kubinka0505/iFunny-Captions/wiki/Custom-Fonts)
 
   | Value | Output |
