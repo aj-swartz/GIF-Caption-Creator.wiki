@@ -105,7 +105,7 @@ This page displays the documentation of the `Config.json`'s parameters for the l
 <br>
 
 `Channels` | *`-ac`*
-<br>&emsp;&emsp;Amount of channels in audio file. **Default is `2`**.
+<br>&emsp;&emsp;Amount of channels in audio file. **Default is `1`**.
   | Value | Output |
   |:-:|:-:|
   | `1` | Mono |
